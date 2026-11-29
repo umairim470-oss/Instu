@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Insta • Social</title>
+<style>
+:root{--bg:#fafafa;--card:#fff;--text:#171717;--muted:#777;--line:#e8e8e8;--accent:#d62976;--blue:#3797f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;min-height:100vh}
+.app{max-width:540px;margin:auto;background:var(--bg);min-height:100vh;padding-bottom:76px}
+.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.brand{font-family:Georgia,serif;font-style:italic;font-size:27px;font-weight:700;letter-spacing:-1px}.top-icons{display:flex;gap:20px;font-size:24px;cursor:pointer}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:13px 12px;background:var(--card);scrollbar-width:none}.story{width:66px;flex:none;text-align:center;font-size:11px;color:var(--muted)}.ring{width:62px;height:62px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);margin:auto auto 5px}.ring img{width:100%;height:100%;object-fit:cover;border:2px solid white;border-radius:50%}
+.post{background:var(--card);margin:12px 0;border-bottom:1px solid var(--line)}.post-head{display:flex;align-items:center;padding:11px 13px;gap:10px}.avatar{width:36px;height:36px;border-radius:50%;object-fit:cover}.user{font-size:13px;font-weight:650}.sub{font-size:11px;color:var(--muted)}.more{margin-left:auto;font-size:22px}
+.post-image{width:100%;aspect-ratio:1/1;object-fit:cover;background:#ddd;display:block}.actions{display:flex;align-items:center;padding:9px 13px 4px;gap:16px;font-size:25px}.actions span{cursor:pointer}.save{margin-left:auto}.caption,.comments-preview{padding:0 13px 9px;font-size:13px;line-height:1.45}.count{font-weight:650}.heart{color:#e52955}.comments-preview{color:var(--muted);cursor:pointer}.date{font-size:10px;color:#aaa;padding:0 13px 11px;text-transform:uppercase}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}.navinner{max-width:540px;width:100%;display:flex;justify-content:space-around;padding:11px 5px}.nav button{border:0;background:none;font-size:24px;cursor:pointer;color:var(--text);padding:3px 12px}.nav button.active{transform:scale(1.12)}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.grid img{width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer}
+.profiletop{padding:20px 16px}.profileline{display:flex;align-items:center;gap:24px}.profilepic{width:86px;height:86px;border-radius:50%;object-fit:cover}.stats{display:flex;gap:20px;text-align:center;font-size:13px}.stats b{display:block;font-size:17px}.bio{font-size:13px;margin-top:12px}.buttons{display:flex;gap:7px;margin-top:14px}.buttons button{flex:1;padding:8px;border:0;border-radius:7px;background:#efefef;font-weight:600}
+.searchbox{margin:12px;padding:11px;background:#eee;border-radius:10px;display:flex;gap:8px;color:#777}.exploregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.exploregrid img{width:100%;aspect-ratio:1;object-fit:cover}.exploregrid img:nth-child(5n+2){grid-row:span 2;aspect-ratio:auto;height:100%}
+.reel{height:calc(100vh - 130px);max-height:800px;position:relative;background:#222;overflow:hidden;margin:8px;border-radius:10px;color:white}.reel img{height:100%;width:100%;object-fit:cover;filter:brightness(.85)}.reeltext{position:absolute;bottom:22px;left:14px;right:70px;text-shadow:0 1px 3px #000}.reelactions{position:absolute;right:12px;bottom:60px;display:grid;gap:22px;text-align:center;font-size:24px}.reelactions small{font-size:11px}
+.chatlist{background:var(--card)}.chat{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--line)}.chat img{width:48px;height:48px;object-fit:cover;border-radius:50%}.chat p{margin:3px 0;color:var(--muted);font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:50;align-items:flex-end;justify-content:center}.modal.show{display:flex}.sheet{background:var(--card);width:100%;max-width:540px;border-radius:18px 18px 0 0;padding:16px;max-height:85vh;overflow:auto}.sheet h3{margin:0 0 12px}.close{float:right;border:0;background:none;font-size:23px}.commentrow{display:flex;gap:8px;margin:10px 0;font-size:13px}.inputrow{display:flex;border-top:1px solid var(--line);padding-top:12px;gap:8px}.inputrow input{flex:1;border:0;outline:none;background:transparent}.inputrow button{border:0;background:none;color:var(--blue);font-weight:700}
+.createform{display:grid;gap:10px}.createform input,.createform textarea{padding:11px;border:1px solid var(--line);border-radius:9px;font:inherit}.createform button{padding:12px;background:#3797f0;color:white;border:0;border-radius:9px;font-weight:700}
+@media(min-width:600px){body{background:#eaeaea}.app{box-shadow:0 0 25px #0001}.nav{background:#fff}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand">insta</div><div class="top-icons"><span onclick="showPage('create')">＋</span><span onclick="showPage('chats')">♡</span><span onclick="showPage('chats')">✉</span></div></header>
+<section id="home" class="page active">
+<div class="stories" id="stories"></div>
+<div id="feed"></div>
+</section>
+<section id="explore" class="page"><div class="searchbox">⌕ &nbsp; Search</div><div class="exploregrid" id="exploregrid"></div></section>
+<section id="reels" class="page"><div class="reel"><img id="reelimg" src="https://images.unsplash.com/photo-1534521840602-5d4d6d8a3a8a?auto=format&fit=crop&w=900&q=80"><div class="reeltext"><b>@travel.diaries</b><br>Golden hour memories ✨ #travel #vibes</div><div class="reelactions"><span onclick="toggleReelLike()">♡<small>Like</small></span><span onclick="openComments(0)">◯<small>Comment</small></span><span>➤<small>Share</small></span></div></div></section>
+<section id="create" class="page"><div style="padding:18px"><h2>Create post</h2><form class="createform" onsubmit="createPost(event)"><input id="posturl" placeholder="Image URL (paste an image link)" required><textarea id="postcaption" placeholder="Write a caption..." rows="3"></textarea><button>Share post</button></form><p style="font-size:12px;color:#777">Tip: use an image URL ending in .jpg or .png. This demo saves posts for this session.</p></div></section>
+<section id="chats" class="page"><div style="padding:16px"><h2>Messages</h2><div class="chatlist" id="chatlist"></div></div></section>
+<section id="profile" class="page"><div class="profiletop"><div class="profileline"><img class="profilepic" src="https://images.unsplash.com/photo-1534521840602-5d4d6d8a3a8a?auto=format&fit=crop&w=300&q=80"><div class="stats"><div><b id="poststat">12</b>posts</div><div><b>1.8k</b>followers</div><div><b>530</b>following</div></div></div><div class="bio"><b>your_username</b><br>✨ Living my little moments<br>📍 India</div><div class="buttons"><button>Edit profile</button><button>Share profile</button></div></div><div class="grid" id="profilegrid"></div></section>
+</div>
+<nav class="nav"><div class="navinner"><button class="active" onclick="showPage('home',this)">⌂</button><button onclick="showPage('explore',this)">⌕</button><button onclick="showPage('create',this)">＋</button><button onclick="showPage('reels',this)">▣</button><button onclick="showPage('profile',this)">◉</button></div></nav>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><button class="close" onclick="closeModal()">×</button><h3>Comments</h3><div id="commentlist"></div><div class="inputrow"><input id="commentinput" placeholder="Add a comment…"><button onclick="addComment()">Post</button></div></div></div>
+<script>
+const pics=[
+"https://images.unsplash.com/photo-1534521840602-5d4d6d8a3a8a?auto=format&fit=crop&w=900&q=80",
+"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80",
+"https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80",
+"https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80",
+"https://images.unsplash.com/photo-150064 le?auto=format&fit=crop&w=900&q=80".replace("150064 le","150064"),
+"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80",
+"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80",
+"https://images.unsplash.com/photo-153112身?auto=format&fit=crop&w=900&q=80".replace("153112身","153112"),
+"https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=900&q=80",
+"https://images.unsplash.com/photo-1512310604669-4d7b9c?auto=format&fit=crop&w=900&q=80"
+];
+const names=["aisha.vibes","rohan_clicks","mehak.official","travel.diaries","styleby_riya","daily.frames","its_arman","wanderlust","sana","the.good.life"];
+const avatars=pics;let posts=[{img:pics[1],name:names[1],avatar:pics[2],caption:"Little moments, big memories ✨",likes:234,comments:["Beautiful! ❤️","Love this vibe"]},{img:pics[3],name:names[2],avatar:pics[3],caption:"Sunshine mixed with a little magic ☀️",likes:891,comments:["So pretty!","😍😍"]},{img:pics[5],name:names[4],avatar:pics[0],caption:"Outfit of the day 💫",likes:1240,comments:["Slay!","Where is this from?"]}];
+function storyMarkup(){return names.map((n,i)=>`<div class="story"><div class="ring"><img src="${avatars[i%avatars.length]}"></div>${i===0?"Your story":n}</div>`).join("")}
+function renderFeed(){document.getElementById("feed").innerHTML=posts.map((p,i)=>`<article class="post"><div class="post-head"><img class="avatar" src="${p.avatar}"><div><div class="user">${p.name}</div><div class="sub">Suggested for you</div></div><div class="more">•••</div></div><img class="post-image" src="${p.img}" onclick="openComments(${i})"><div class="actions"><span onclick="likePost(${i},this)" class="${p.liked?'heart':''}">${p.liked?'♥':'♡'}</span><span onclick="openComments(${i})">◯</span><span>➤</span><span class="save" onclick="this.innerText=this.innerText==='♧'?'♢':'♧'">♢</span></div><div class="caption"><span class="count">${p.likes.toLocaleString()} likes</span><br><b>${p.name}</b> ${p.caption}</div><div class="comments-preview" onclick="openComments(${i})">View all ${p.comments.length} comments</div><div class="date">2 HOURS AGO</div></article>`).join("")}
+function renderGrid(){let imgs=posts.map(p=>p.img).concat(pics);document.getElementById("exploregrid").innerHTML=imgs.map(x=>`<img src="${x}" onclick="showPage('home')">`).join("");document.getElementById("profilegrid").innerHTML=posts.map(p=>`<img src="${p.img}">`).join("");document.getElementById("poststat").innerText=posts.length}
+function showPage(id,btn){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");else {let idx={home:0,explore:1,create:2,reels:3,profile:4}[id];document.querySelectorAll(".nav button")[idx]?.classList.add("active");}}
+function likePost(i,el){posts[i].liked=!posts[i].liked;posts[i].likes+=posts[i].liked?1:-1;renderFeed()}
+let currentCommentPost=0;function openComments(i){currentCommentPost=i;document.getElementById("commentlist").innerHTML=posts[i].comments.map(c=>`<div class="commentrow"><b>${names[0]}</b> ${c}</div>`).join("");document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function addComment(){let v=document.getElementById("commentinput").value.trim();if(!v)return;posts[currentCommentPost].comments.push(v);document.getElementById("commentinput").value="";openComments(currentCommentPost);renderFeed()}
+function createPost(e){e.preventDefault();let url=document.getElementById("posturl").value.trim(),caption=document.getElementById("postcaption").value;posts.unshift({img:url,name:"your_username",avatar:pics[0],caption,likes:0,comments:[]});renderFeed();renderGrid();document.getElementById("posturl").value="";document.getElementById("postcaption").value="";showPage("home")}
+function toggleReelLike(){let el=document.querySelector(".reelactions span");el.innerHTML=el.innerHTML.startsWith("♡")?"♥<small>Liked</small>":"♡<small>Like</small>"}
+document.getElementById("stories").innerHTML=storyMarkup();
+document.getElementById("chatlist").innerHTML=names.slice(1,8).map((n,i)=>`<div class="chat"><img src="${pics[i+1]}"><div><b>${n}</b><p>${["Sent a reel","Hey! How are you?","Liked your story","Active now"][i%4]}</p></div></div>`).join("");
+renderFeed();renderGrid();
+</script>
+</body></html>
